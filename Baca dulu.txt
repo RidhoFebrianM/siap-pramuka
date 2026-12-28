@@ -3,7 +3,7 @@ SIAP - Sistem Informasi Absensi Pramuka
 
 ISI FOLDER
 - aplikasi   Aplikasi SIAP
-- dokumen    PRD (Word)
+- dokumen    PRD (Word), hanya di laptop, tidak ikut ke GitHub
 - desain     Gambar semua layar
 - uji        Uji otomatis untuk pengembang
 
