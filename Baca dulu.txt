@@ -1,0 +1,82 @@
+SIAP - Sistem Informasi Absensi Pramuka
+=======================================
+
+ISI FOLDER
+- aplikasi   Aplikasi SIAP yang siap dipasang di internet
+- dokumen    PRD (Word)
+- desain     Gambar semua layar
+- uji        Uji otomatis untuk pengembang
+
+
+1. MENARUH APLIKASI DI INTERNET (sekali saja, dari laptop)
+
+Aplikasi harus dibuka lewat alamat https supaya kamera dan pemasangan
+berfungsi. Membuka index.html langsung dari folder tidak akan berjalan.
+
+Cara termudah memakai Netlify:
+  a. Buka https://app.netlify.com/drop dan buat akun.
+  b. Seret folder "aplikasi" (bukan seluruh folder SIAP) ke halaman itu.
+  c. Tunggu sampai muncul alamat yang berakhiran netlify.app.
+  d. Bagikan alamat itu ke semua guru.
+
+Jangan ganti alamat setelah guru mulai memakai SIAP. Data di HP terikat
+pada alamatnya, jadi alamat baru berarti mulai dari kosong.
+
+
+2. MEMASANG DI IPHONE
+
+  a. Buka alamat SIAP di Safari.
+  b. Ketuk tombol Bagikan (kotak dengan panah ke atas).
+  c. Pilih "Tambah ke Layar Utama", lalu Tambah.
+  d. Buka SIAP dari ikonnya, baru daftar akun.
+
+Pasang dulu, baru daftar. Data di Safari terpisah dari data di aplikasi
+yang sudah dipasang.
+
+
+3. MEMASANG DI ANDROID
+
+  a. Buka alamat SIAP di Chrome.
+  b. Ketuk "Pasang di layar utama", atau menu titik tiga lalu
+     "Instal aplikasi".
+  c. Buka SIAP dari ikonnya.
+
+
+4. MULAI MEMAKAI
+
+  a. Daftar dengan nama, nomor HP, email, dan kata sandi.
+  b. Tambah jadwal: sekolah, hari, dan jam.
+  c. Isi murid: tulis atau tempel nama, satu per baris.
+  d. Di hari mengajar, buka Beranda, ketuk "Mulai sesi", ambil foto,
+     lalu absen murid.
+  e. Buka Rekap untuk melihat dan mengunduh PDF atau Excel.
+  f. Jadwal yang lewat tanpa foto muncul sebagai "Terlewat" di Rekap >
+     Kehadiranku. Ketuk untuk mengisi alasan tidak mengajar.
+
+
+5. PENTING: DATA ADA DI HP
+
+Semua data disimpan di HP masing-masing guru, tidak dikirim ke mana pun.
+  - Akun tidak bisa dibuka dari HP lain.
+  - Data hilang kalau HP rusak, hilang, atau aplikasinya dihapus.
+  - Buat cadangan secara rutin: Profil > Buat cadangan. Simpan berkasnya
+    di Google Drive atau kirim ke diri sendiri.
+  - Pindah HP: di HP baru, buka SIAP > Pulihkan dari cadangan.
+  - Memulihkan cadangan tidak menimpa data yang sudah ada di HP. Untuk
+    absen, yang dipakai adalah perubahan paling baru.
+  - Berkas cadangan berisi nama murid dan foto. Jangan dibagikan.
+
+
+6. UNTUK PENGEMBANG
+
+HTML, CSS, dan JavaScript biasa, tanpa proses build.
+  - Coba di laptop: jalankan "python3 -m http.server" di folder aplikasi,
+    lalu buka http://localhost:8000
+  - Setiap mengubah berkas, naikkan angka VERSI di sw.js (siap-2 menjadi
+    siap-3), lalu unggah ulang ke situs yang sama.
+  - Uji semua alur (perlu Node dan Microsoft Edge): di folder uji, jalankan
+    "npm i playwright-core" lalu "node alur.mjs ../aplikasi"
+  - data.js: penyimpanan. ekspor.js: PDF dan Excel. aplikasi.js: layar.
+  - Pustaka: jsPDF dan jsPDF-AutoTable (lisensi MIT). Huruf: Bitter dan
+    Plus Jakarta Sans (SIL Open Font License). Teks lisensinya ada di
+    folder aplikasi/pustaka/lisensi.
