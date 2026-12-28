@@ -3,3 +3,5 @@ uji/*.png
 uji/*.pdf
 uji/*.xlsx
 uji/*.json
+.vercel
+.env*

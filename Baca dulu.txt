@@ -2,22 +2,19 @@ SIAP - Sistem Informasi Absensi Pramuka
 =======================================
 
 ISI FOLDER
-- aplikasi   Aplikasi SIAP yang siap dipasang di internet
+- aplikasi   Aplikasi SIAP
 - dokumen    PRD (Word)
 - desain     Gambar semua layar
 - uji        Uji otomatis untuk pengembang
 
 
-1. MENARUH APLIKASI DI INTERNET (sekali saja, dari laptop)
+1. ALAMAT APLIKASI
 
 Aplikasi harus dibuka lewat alamat https supaya kamera dan pemasangan
 berfungsi. Membuka index.html langsung dari folder tidak akan berjalan.
 
-Cara termudah memakai Netlify:
-  a. Buka https://app.netlify.com/drop dan buat akun.
-  b. Seret folder "aplikasi" (bukan seluruh folder SIAP) ke halaman itu.
-  c. Tunggu sampai muncul alamat yang berakhiran netlify.app.
-  d. Bagikan alamat itu ke semua guru.
+SIAP sudah terpasang di https://siap-pramuka.vercel.app
+Bagikan alamat itu ke semua guru.
 
 Jangan ganti alamat setelah guru mulai memakai SIAP. Data di HP terikat
 pada alamatnya, jadi alamat baru berarti mulai dari kosong.
@@ -73,7 +70,11 @@ HTML, CSS, dan JavaScript biasa, tanpa proses build.
   - Coba di laptop: jalankan "python3 -m http.server" di folder aplikasi,
     lalu buka http://localhost:8000
   - Setiap mengubah berkas, naikkan angka VERSI di sw.js (siap-2 menjadi
-    siap-3), lalu unggah ulang ke situs yang sama.
+    siap-3), commit, lalu pasang ulang dari folder utama lewat Git Bash:
+      T=$(mktemp -d) && git archive HEAD | tar -x -C "$T" &&
+      cp -r .vercel "$T" && vercel deploy --prod --scope masdor --cwd "$T"
+    Salinan tanpa .git diperlukan karena Vercel memblokir deploy dari folder
+    git selama akun GitHub-nya belum cocok.
   - Uji semua alur (perlu Node dan Microsoft Edge): di folder uji, jalankan
     "npm i playwright-core" lalu "node alur.mjs ../aplikasi"
   - data.js: penyimpanan. ekspor.js: PDF dan Excel. aplikasi.js: layar.
